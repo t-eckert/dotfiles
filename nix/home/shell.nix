@@ -302,7 +302,12 @@
   # here and switched on per host in flake.nix (`miseHosts`).
   programs.mise = {
     enableZshIntegration = true;
-    globalConfig.settings.idiomatic_version_file_enable_tools =
-      [ "go" "node" "python" "terraform" "uv" ];
+    package = pkgs.callPackage ../packages/mise.nix { };
+    globalConfig.settings = {
+      idiomatic_version_file_enable_tools =
+        [ "go" "node" "python" "terraform" "uv" ];
+      # Nix owns upgrades (see ../packages/mise.nix); mise can't self-update here.
+      disable_update_warning = true;
+    };
   };
 }
