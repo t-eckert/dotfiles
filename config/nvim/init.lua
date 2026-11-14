@@ -500,7 +500,7 @@ require("lazy").setup({
       dependencies = { "zbirenbaum/copilot-cmp" },
       opts = {
         suggestion = {
-          enabled = true,
+          enabled = false,
           auto_trigger = true,
           keymap = {
             accept = "<Right>",
