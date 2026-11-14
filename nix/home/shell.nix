@@ -297,8 +297,10 @@
   #
   # Do NOT also install asdf: hound's .envrc aborts when both are present,
   # because whichever hooked the shell last silently wins.
+  #
+  # Only the work Mac needs this, so `enable` is left at its default (false)
+  # here and switched on per host in flake.nix (`miseHosts`).
   programs.mise = {
-    enable = true;
     enableZshIntegration = true;
     globalConfig.settings.idiomatic_version_file_enable_tools =
       [ "go" "node" "python" "terraform" "uv" ];

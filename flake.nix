@@ -138,6 +138,10 @@
         "Thomass-MacBook-Pro" = "work";
       };
 
+      # Hosts that get mise (see nix/home/shell.nix). Only work repos pin
+      # runtimes through it; elsewhere Go/Node come straight from the profile.
+      miseHosts = [ "Thomass-MacBook-Pro" ];
+
       # Builds the macOS system configuration for a given hostname.
       #
       # `hostName = null` produces a config that leaves the machine's name
@@ -169,6 +173,7 @@
                 imports = [ ./nix/home ];
                 claude.profile =
                   if hostName == null then null else claudeProfiles.${hostName} or null;
+                programs.mise.enable = builtins.elem hostName miseHosts;
                 # Kept outside this public repo; create it on the personal Mac.
                 claude.personal.claudeMd = "/Users/${username}/.config/claude-personal/CLAUDE.md";
               };

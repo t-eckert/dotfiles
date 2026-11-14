@@ -28,7 +28,7 @@ this repo despite older docs saying so.
 
 ### Shell and Git Config
 Generated declaratively, not symlinked from the repo root:
-- Zsh: `nix/home/shell.nix` generates `~/.zshrc` (Oh My Zsh plugins, aliases, mise).
+- Zsh: `nix/home/shell.nix` generates `~/.zshrc` (Oh My Zsh plugins, aliases; mise on the work Mac only, via `miseHosts` in flake.nix).
   There is no `.zshrc` file in this repo.
 - Git: `nix/home/git.nix` generates `~/.config/git/config` and `~/.config/git/ignore`.
 - `.editorconfig`: the repo-root file, linked to `~/.editorconfig` by `home.file`.
