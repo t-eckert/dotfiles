@@ -65,6 +65,29 @@
       source = ../../config/helm;
       recursive = false;
     };
+  }
+  # Herdr: only the pieces written by hand. ~/.config/herdr-app itself is the
+  # app's own folder (it rewrites AGENTS.md, .d.ts files, icons and state there
+  # on every start), so it can't be one symlink. Out-of-store so edits are live.
+  # Herdr's hot reload doesn't see edits behind a symlink: after changing a mod,
+  # switch layouts (cmd-shift-l twice) to load the new code.
+  // lib.genAttrs
+    [
+      "herdr-app/layouts/notebook.json"
+      "herdr-app/mods/nb-agents"
+      "herdr-app/mods/nb-cal"
+      "herdr-app/mods/nb-find"
+      "herdr-app/mods/nb-log"
+      "herdr-app/mods/nb-md"
+      "herdr-app/mods/nb-nav"
+      "herdr-app/mods/nb-status"
+      "herdr-app/mods/nb-tabs"
+      "herdr-app/themes/notebook-dark.json"
+    ]
+    (path: {
+      source = config.lib.file.mkOutOfStoreSymlink
+        "${config.home.homeDirectory}/Repos/github.com/t-eckert/dotfiles/config/herdr/${lib.removePrefix "herdr-app/" path}";
+    }) // {
 
     # Note: gh config is managed by programs.gh in git.nix
     # hosts.yml must be writable for authentication, so we don't symlink it

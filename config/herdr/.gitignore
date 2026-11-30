@@ -1,0 +1,3 @@
+# Written by Herdr into every mod folder on start
+*.d.ts
+jsconfig.json
