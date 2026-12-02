@@ -231,6 +231,11 @@
       # Obsidian CLI
       export PATH="$PATH:/Applications/Obsidian.app/Contents/MacOS"
 
+      # Honeycomb shell helpers (kgo, awslogin, awsrw, hnyui, ...). Installed by
+      # hound's tools/hnytools/install.sh, which only runs on the work Mac --
+      # guarded so the personal machine skips it.
+      [ -f ~/.hnytools/hnytools.sh ] && . ~/.hnytools/hnytools.sh
+
       # Greet new top-level windows with the list of Zellij sessions so you can
       # pick one to attach to. Skipped inside Zellij (every pane would reprint
       # it) and in non-interactive shells.
