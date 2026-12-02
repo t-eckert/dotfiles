@@ -83,6 +83,7 @@ in {
     # Python (only one version to avoid conflicts)
     python311
     virtualenv
+    uv
 
     # Deno
     deno
