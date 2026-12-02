@@ -21,6 +21,31 @@ const LAUNCH = [
   { label: "Weekly plan", task: "/weekly-plan" },
 ];
 
+// An event's start and end in minutes after midnight, read the way log.py's
+// event_minutes does: a bare 7-11 is morning, a bare 12-6 afternoon, and a
+// trailing AM/PM (`7–8:30 PM`) applies to both ends. Untimed events give null.
+const TIME = /^(\d{1,2})(?::(\d{2}))?(?:\s*([AP]M))?(?:\s*[–-]\s*(\d{1,2})(?::(\d{2}))?(?:\s*([AP]M))?)?(?=\s)/;
+const toMinutes = (h, m, marker) => {
+  if (h > 12 || m > 59) return null;
+  if (marker === "AM") h = h === 12 ? 0 : h;
+  else if (marker === "PM") h = h === 12 ? 12 : h + 12;
+  else if (h >= 1 && h <= 6) h += 12;
+  return h * 60 + m;
+};
+const span = (text) => {
+  const m = text.match(TIME);
+  if (!m) return null;
+  const start = toMinutes(Number(m[1]), Number(m[2] ?? 0), m[3] ?? m[6]);
+  if (start === null) return null;
+  const end = m[4] ? toMinutes(Number(m[4]), Number(m[5] ?? 0), m[6]) : null;
+  return { start, end: end !== null && end > start ? end : start };
+};
+// The event on now or next up today; null once the last one has ended.
+const nextEvent = (events, now) => {
+  const mins = now.getHours() * 60 + now.getMinutes();
+  return events.find((e) => { const s = span(e); return s && s.end > mins; }) ?? null;
+};
+
 const ago = (s) => s < 90 ? "just now" : s < 5400 ? `${Math.round(s / 60)}m ago` : s < 129600 ? `${Math.round(s / 3600)}h ago` : `${Math.round(s / 86400)}d ago`;
 
 export default class NbStatus extends View {
@@ -95,6 +120,7 @@ export default class NbStatus extends View {
 
     const now = new Date();
     const date = shortDate(now);
+    const next = log?.events?.length ? nextEvent(log.events, now) : null;
 
     let syncLabel = "syncshot …", syncColor = t.dim;
     if (s) {
@@ -112,7 +138,7 @@ export default class NbStatus extends View {
       .when(Boolean(log?.weather), (el) => el.child(sep()).child(div().truncate().max_w(260).child(log.weather)))
       .child(sep())
       .child(div().child(log ? `${log.open} open` : "no log today"))
-      .when(Boolean(log?.events?.length), (el) => el.child(sep()).child(div().text_color(t.accent).truncate().max_w(220).child(`@ ${log.events[0]}`)))
+      .when(Boolean(next), (el) => el.child(sep()).child(div().text_color(t.accent).truncate().max_w(220).child(`@ ${next}`)))
       .child(sep())
       .child(h_flex().id("sync").gap(6).items_center().px(6).h(20).rounded(5)
         .when(canToggle, (el) => el.cursor_pointer().hover((st) => st.bg(t.hover)).on_click((_e, cx) => this.toggle(cx))
