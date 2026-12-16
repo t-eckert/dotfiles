@@ -42,6 +42,10 @@
       z = "zellij";
       cat = "bat";
       tree = "tree --dirsfirst";
+      # programs.eza (below) sets ls/la/lt/lla. Its `ll` is plain `eza -l`;
+      # this keeps hidden files in it, like the old `ls -lah` habit. Don't add
+      # -h: in eza that means --header, and sizes are human-readable anyway.
+      ll = "eza -la";
 
       # Python
       py = "python3";
@@ -66,7 +70,8 @@
       clera = "clear";
 
       # File operations
-      mvlatest = ''mv "$(ls -t ~/Downloads/* | head -n1)" .'';
+      # `command ls`, not `ls`: ls is aliased to eza, where -t takes an argument.
+      mvlatest = ''mv "$(command ls -t ~/Downloads/* | head -n1)" .'';
     };
 
     # Oh My Zsh configuration
@@ -285,6 +290,17 @@
     config = {
       theme = "base16";
     };
+  };
+
+  # Eza (ls replacement). The zsh integration aliases ls, la, lt and lla
+  # (ll is overridden in shellAliases above), and these options apply to all of
+  # them. Icons need a Nerd Font; Ghostty bundles the symbols. "auto" drops
+  # them when output is piped.
+  programs.eza = {
+    enable = true;
+    git = true;
+    icons = "auto";
+    extraOptions = [ "--group-directories-first" ];
   };
 
   # Direnv for per-project environments
