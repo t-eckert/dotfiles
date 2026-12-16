@@ -94,6 +94,23 @@
         # runs and passes them, so drop the test phase here instead of
         # skipping tests one at a time. Remove this once a cached build exists.
         atuin = prev.atuin.overrideAttrs (_: { doCheck = false; });
+
+        # flyctl 0.5.28's TestVersionWithoutHostname (hostname_darwin_test.go)
+        # runs `sandbox-exec`, which macOS refuses inside the Nix build sandbox
+        # ("sandbox_apply: Operation not permitted"), so it can never pass here.
+        # go test honours only the last -skip, so fold it into nixpkgs' existing
+        # skip pattern rather than appending a second flag. Added 2026-12-16;
+        # remove once nixpkgs skips it.
+        flyctl = prev.flyctl.overrideAttrs (old:
+          let
+            lib = prev.lib;
+            isSkip = lib.hasPrefix "-skip=";
+            flags = old.checkFlags or [ ];
+            skips = map (lib.removePrefix "-skip=") (builtins.filter isSkip flags);
+          in {
+            checkFlags = (builtins.filter (f: !isSkip f) flags)
+              ++ [ "-skip=${lib.concatStringsSep "|" (skips ++ [ "TestVersionWithoutHostname" ])}" ];
+          });
       };
 
       # User configuration
