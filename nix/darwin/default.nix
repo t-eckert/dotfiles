@@ -3,6 +3,11 @@
 , brewPackage, homebrew-services, redpanda-tap, launchdarkly-tap, clerk-tap, ... }:
 
 {
+  imports = [
+    # Open URLs sent from ardent-forge (personal Mac only)
+    ./remote-open.nix
+  ];
+
   # Primary user (required for user-specific settings like system.defaults)
   system.primaryUser = username;
 
