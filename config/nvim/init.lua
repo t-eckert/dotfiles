@@ -43,7 +43,7 @@ vim.api.nvim_create_autocmd("TextYankPost", {
   desc = "Highlight when yanking text",
   group = vim.api.nvim_create_augroup("highlight-yank", { clear = true }),
   callback = function()
-    vim.highlight.on_yank()
+    vim.hl.hl_op()
   end,
 })
 
@@ -101,7 +101,7 @@ vim.api.nvim_create_autocmd("FileType", {
 -- CORE VIM OPTIONS
 -- ======================================================================================
 
-vim.lsp.set_log_level("off")
+vim.lsp.log.set_level(vim.log.levels.OFF)
 
 -- Leader keys
 vim.g.mapleader = " " -- Set leader key to space
@@ -1433,7 +1433,16 @@ vim.opt.fillchars = { eob = " " }
 vim.keymap.set("n", "<C-h>", "<C-w>h", { desc = "Move to left window" })
 vim.keymap.set("n", "<C-j>", "<C-w>j", { desc = "Move to bottom window" })
 vim.keymap.set("n", "<C-k>", "<C-w>k", { desc = "Move to top window" })
-vim.keymap.set("n", "<C-l>", "<C-w>l", { desc = "Move to right window" })
+-- <C-l> is also Nvim 0.13's "clear multicursors" key (Q places them). Clear them
+-- when the buffer has any; otherwise move to the right window.
+vim.keymap.set("n", "<C-l>", function()
+  local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+  if #vim.api.nvim_buf_get_extmarks(0, mc_ns, 0, -1, { limit = 1 }) > 0 then
+    vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+  else
+    vim.cmd.wincmd("l")
+  end
+end, { desc = "Clear multicursors, or move to right window" })
 
 -- Better up/down for wrapped lines
 vim.keymap.set("n", "j", "gj", { desc = "Move down (visual line)" })
