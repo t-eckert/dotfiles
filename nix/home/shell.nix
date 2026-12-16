@@ -241,11 +241,18 @@
       # guarded so the personal machine skips it.
       [ -f ~/.hnytools/hnytools.sh ] && . ~/.hnytools/hnytools.sh
 
-      # Greet new top-level windows with the list of Zellij sessions so you can
-      # pick one to attach to. Skipped inside Zellij (every pane would reprint
-      # it) and in non-interactive shells.
+      # Greet new top-level windows with a way into a Zellij session. Over SSH
+      # or mosh that is Zellij's welcome screen, a picker for attaching to,
+      # resurrecting or creating a session; detaching from it, or leaving it
+      # with Ctrl c, drops back to this shell. Locally it is just the list.
+      # Skipped inside Zellij (every pane would rerun it) and in
+      # non-interactive shells.
       if [[ -z "$ZELLIJ" ]] && [[ -o interactive ]] && (( $+commands[zellij] )); then
-        zls
+        if [[ -n "$SSH_CONNECTION" ]] || [[ "$(ps -o comm= -p $PPID 2>/dev/null)" == mosh-server* ]]; then
+          zellij -l welcome
+        else
+          zls
+        fi
       fi
     '';
 

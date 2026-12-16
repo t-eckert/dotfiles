@@ -140,6 +140,14 @@ keybinds clear-defaults=true {
         bind "Alt -" { Resize "Decrease"; }
         bind "Alt [" { PreviousSwapLayout; }
         bind "Alt ]" { NextSwapLayout; }
+        // Sessions, one key each: session mode's own entry (Ctrl S) is
+        // swallowed before Zellij sees it, and Ctrl o belongs to Claude Code.
+        bind "Alt w" {
+            LaunchOrFocusPlugin "session-manager" { floating true; move_to_focused_tab true; }
+            SwitchToMode "Normal"
+        }
+        bind "Alt s" { ToggleSession; }
+        bind "Alt a" { GoToNextAttention; }
     }
     shared_except "normal" "locked" {
         bind "Enter" "Esc" { SwitchToMode "Normal"; }
