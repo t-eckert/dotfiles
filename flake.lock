@@ -48,11 +48,11 @@
     "clerk-tap": {
       "flake": false,
       "locked": {
-        "lastModified": 1792100568,
-        "narHash": "sha256-Ww7AJpnWZZs+0ZlpHRmU3asE/soqz0AFOzLLFlJuXiY=",
+        "lastModified": 1797014619,
+        "narHash": "sha256-3tiRU8wWJLHxsZlLLwY6QQ07fDvTmRGrR+i/d50dmZc=",
         "owner": "clerk",
         "repo": "homebrew-stable",
-        "rev": "3d607f6b4a9073b5f613b96bbce398a72e64b380",
+        "rev": "c087f700261eb76bf59286b7db6f8220e956162e",
         "type": "github"
       },
       "original": {
@@ -68,11 +68,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1786845137,
-        "narHash": "sha256-oQFip+v0luP8NIxJzmiW4Wu8bILsbFWom5l0zonl8hQ=",
+        "lastModified": 1797294600,
+        "narHash": "sha256-7KdsVYT/7OLM3q+UHeRBkc1SDps+5JZVy4s41kUjAI4=",
         "owner": "LnL7",
         "repo": "nix-darwin",
-        "rev": "4cff07de74b50e64bdd68cd4e722ab5b6b35ee48",
+        "rev": "ae70586711ad0be3f5a17b542809c9bc190f207a",
         "type": "github"
       },
       "original": {
@@ -104,11 +104,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1791914995,
-        "narHash": "sha256-Zf/xfQEAasnwnmEfHqW/4hjDE/s44yn2hD4RuVIZRjA=",
+        "lastModified": 1794427683,
+        "narHash": "sha256-o7ey9gEilsxaifqJWnBDlYSKbNWYQYtKwDyXeZU2kaU=",
         "owner": "numtide",
         "repo": "flake-utils",
-        "rev": "b7a79d3fea1e214f6d668d521cecec0c01e26544",
+        "rev": "cd489559845d81f673a12885576016c65cbe9363",
         "type": "github"
       },
       "original": {
@@ -124,11 +124,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1792098797,
-        "narHash": "sha256-u4DIIZgznEGzByxXrxWCXK19VcMtTBmi/M9gZ7Jk9bM=",
+        "lastModified": 1797372053,
+        "narHash": "sha256-SnH10KmTFiuQ/Tih/PLlodIQgxmX3IPPQ4m3S61WWPA=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "640725978b99076e18e069f6e7d2959124584f8f",
+        "rev": "14c7e02fed7854dc7b5deb2c146e0baa529cbc77",
         "type": "github"
       },
       "original": {
@@ -192,11 +192,11 @@
     "launchdarkly-tap": {
       "flake": false,
       "locked": {
-        "lastModified": 1790365973,
-        "narHash": "sha256-wEzpSGnsvb418eR5HOHaWxd5x5wLTkGsTlN2iIJy96o=",
+        "lastModified": 1793635501,
+        "narHash": "sha256-sOxEuxmBnAdRE2pgsANrjraMsc8ISv8xQjDMusamZtk=",
         "owner": "launchdarkly",
         "repo": "homebrew-tap",
-        "rev": "589606f7dc1d45b3735c9c840c5343a16bd4b815",
+        "rev": "8ac73aa7fc2ac02f7f3ba538e9f3408a91975be4",
         "type": "github"
       },
       "original": {
@@ -212,11 +212,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1789928041,
-        "narHash": "sha256-iV37ieTcE4ZLOYEe0VznW6dWMBe4lEL8AbK1vblyZGM=",
+        "lastModified": 1795755327,
+        "narHash": "sha256-qpfNQ5tFivEE9t7CsQcir3FTCr6zYji53YS9pm3AzyA=",
         "owner": "zhaofengli",
         "repo": "nix-homebrew",
-        "rev": "c11cccfdd36dd69b5323d70d354b2853379c2426",
+        "rev": "b279e781fbfede43b2b20e7278cf3c5312ca3301",
         "type": "github"
       },
       "original": {
@@ -275,11 +275,11 @@
     "redpanda-tap": {
       "flake": false,
       "locked": {
-        "lastModified": 1792154021,
-        "narHash": "sha256-yEJ70/w1hhKsHRlIpTYoDgw7jenVykU/ad44WIqJcIU=",
+        "lastModified": 1797345413,
+        "narHash": "sha256-ODo/285mRweII2z0j1PBwjx/WnA1oUJVsBRPwNgGI1I=",
         "owner": "redpanda-data",
         "repo": "homebrew-tap",
-        "rev": "2e52b5515830284620d8f304b416dfe7bba7c1f7",
+        "rev": "008b265de8574389a55a71b5fb3077351be2b8c4",
         "type": "github"
       },
       "original": {
@@ -305,11 +305,11 @@
     },
     "systems": {
       "locked": {
-        "lastModified": 1681028828,
-        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
+        "lastModified": 1791244623,
+        "narHash": "sha256-uuanbkFk8a313Zfrxdcz8Us/yQtaxNnKJtX8v0ZPpd8=",
         "owner": "nix-systems",
         "repo": "default",
-        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
+        "rev": "d36eeed142f88b5a636f2e3856a53c61654cf29b",
         "type": "github"
       },
       "original": {
