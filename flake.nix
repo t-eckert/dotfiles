@@ -215,6 +215,9 @@
           # rwx - RWX CI CLI (not in nixpkgs; prebuilt release binary)
           rwx = pkgs.callPackage ./nix/packages/rwx.nix { };
 
+          # ant - Anthropic's Claude API / Console CLI (not in nixpkgs)
+          ant = pkgs.callPackage ./nix/packages/ant.nix { };
+
           # Default package
           default = self.packages.${system}.dotfiles-tools;
 

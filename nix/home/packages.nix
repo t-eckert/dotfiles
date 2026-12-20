@@ -31,6 +31,9 @@ let
   # rwx - RWX CI CLI, prebuilt release binary (not in nixpkgs)
   rwx = self.packages.${pkgs.stdenv.hostPlatform.system}.rwx;
 
+  # ant - Anthropic's Claude API / Console CLI, built from source (not in nixpkgs)
+  ant = self.packages.${pkgs.stdenv.hostPlatform.system}.ant;
+
 in {
   home.packages = with pkgs; [
     # ============================================================
@@ -204,6 +207,7 @@ in {
     # AI agents
     # ============================================================
     pi-coding-agent         # Pi (https://pi.dev), runs as `pi`. Config in ~/.pi/agent/
+    ant                     # Anthropic CLI: Claude API and Console admin. `ant auth login`
 
     # ============================================================
     # Third-party tools (check nixpkgs availability)
