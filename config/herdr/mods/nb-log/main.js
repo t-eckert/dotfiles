@@ -13,6 +13,21 @@ const shortDate = (d) => `${WD[d.getDay()].slice(0, 3)} ${d.getDate()} ${MO[d.ge
 const CYCLE = [" ", "x", ">", "~", "!"];
 const TASK = /^(\s*)- \[(.)\] (.*)$/;
 
+// The |---|---| row under a table's header.
+const TABLE_RULE = /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/;
+
+// Index just past the table starting at line i, or i when none starts there.
+export function tableEnd(lines, i) {
+  const rule = lines[i + 1] ?? "";
+  if (!lines[i].includes("|") || !rule.includes("|") || !TABLE_RULE.test(rule) || TASK.test(lines[i])) return i;
+  let end = i + 2;
+  while (end < lines.length && lines[end].includes("|") && !TASK.test(lines[end]) && !/^#{1,6} /.test(lines[end])) end++;
+  return end;
+}
+
+// A table's lines as one Markdown block. Wikilinks in cells escape their pipe ([[Note\|Alias]]).
+export const tableMarkdown = (lines) => lines.map((l) => l.trim().replace(/\[\[[^\]]+\]\]/g, (w) => w.replace("\\|", "|"))).join("\n");
+
 const pad = (n) => String(n).padStart(2, "0");
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
 // [[Note|Alias]] reads as Alias, [[Note]] as Note.
@@ -127,7 +142,9 @@ export default class NbLog extends View {
       else if (l.trim() && heading !== null) has.add(heading);
     });
     const out = [];
+    let past = 0; // lines before this were drawn as part of a table
     lines.forEach((line, i) => {
+      if (i < past) return;
       const index = i + offset;
       if (/^# /.test(line)) return; // the title is in the header
       if (/^#{2,} /.test(line)) {
@@ -135,6 +152,13 @@ export default class NbLog extends View {
         return;
       }
       if (!line.trim()) return;
+      // A table only parses whole, so its lines share one TextView.
+      const end = tableEnd(lines, i);
+      if (end > i) {
+        past = end;
+        out.push(h_flex().py(6).child(this.line(`tb-${this.date}-${index}`, tableMarkdown(lines.slice(i, end)), t.muted)));
+        return;
+      }
       const m = line.match(TASK);
       if (m) {
         const status = m[2], depth = Math.floor(m[1].replace(/\t/g, "  ").length / 2);
