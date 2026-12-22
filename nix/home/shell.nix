@@ -245,9 +245,10 @@
       # or mosh that is Zellij's welcome screen, a picker for attaching to,
       # resurrecting or creating a session; detaching from it, or leaving it
       # with Ctrl c, drops back to this shell. Locally it is just the list.
-      # Skipped inside Zellij (every pane would rerun it) and in
-      # non-interactive shells.
-      if [[ -z "$ZELLIJ" ]] && [[ -o interactive ]] && (( $+commands[zellij] )); then
+      # Skipped inside Zellij (every pane would rerun it), in non-interactive
+      # shells, and in Zed. Zed also runs an interactive shell with no terminal
+      # to read the environment, and a welcome screen there is orphaned.
+      if [[ -z "$ZELLIJ" && -z "$ZED_TERM" ]] && [[ -o interactive && -t 0 && -t 1 ]] && (( $+commands[zellij] )); then
         if [[ -n "$SSH_CONNECTION" ]] || [[ "$(ps -o comm= -p $PPID 2>/dev/null)" == mosh-server* ]]; then
           zellij -l welcome
         else
